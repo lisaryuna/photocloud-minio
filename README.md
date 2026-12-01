@@ -13,18 +13,18 @@ PhotoCloud merupakan aplikasi galeri foto lokal berbasis **MinIO Object Storage*
 
 Aplikasi ini memungkinkan pengguna menyimpan gambar, mengelola metadata, serta mencari kembali gambar berdasarkan informasi yang tersimpan pada setiap objek.
 
-## ✨ Features
+## Features
 
 | Fitur | Deskripsi |
 | :--- | :--- |
-| 📤 Upload Foto | Mengunggah gambar langsung ke MinIO Object Storage |
-| 🏷️ Metadata | Menyimpan judul, kategori, dan deskripsi foto |
-| 🖼️ Image Processing | Membaca format, resolusi, dan ukuran gambar |
-| 📁 Galeri Foto | Menampilkan koleksi gambar dari MinIO |
-| 🔍 Pencarian | Mencari gambar berdasarkan metadata dan nama file |
-| 💾 Data Persistence | Mempertahankan data setelah restart container |
+| Upload Foto | Mengunggah gambar langsung ke MinIO Object Storage |
+| Metadata | Menyimpan judul, kategori, dan deskripsi foto |
+| Image Processing | Membaca format, resolusi, dan ukuran gambar |
+| Galeri Foto | Menampilkan koleksi gambar dari MinIO |
+| Pencarian | Mencari gambar berdasarkan metadata dan nama file |
+| Data Persistence | Mempertahankan data setelah restart container |
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```mermaid
 flowchart TD
@@ -37,7 +37,7 @@ flowchart TD
     D <--> H[Docker Volume]
 ```
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Teknologi | Fungsi |
 | :--- | :--- |
@@ -49,7 +49,7 @@ flowchart TD
 | Docker Desktop | Menjalankan MinIO Server |
 | Git & GitHub | Version control dan dokumentasi |
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 photocloud-minio/
@@ -59,7 +59,7 @@ photocloud-minio/
 └── .gitignore
 ```
 
-## 🚀 Installation & Setup
+## Installation & Setup
 
 ### 1. Menjalankan MinIO
 
@@ -127,7 +127,7 @@ Buka aplikasi melalui:
 
 Masukkan username dan password MinIO melalui sidebar aplikasi.
 
-## ⚙️ System Configuration
+## System Configuration
 
 | Komponen | Konfigurasi |
 | :--- | :--- |
@@ -139,7 +139,7 @@ Masukkan username dan password MinIO melalui sidebar aplikasi.
 | Docker Volume | `photocloud-data` |
 | Bucket Access | `PRIVATE` |
 
-## 🧪 Testing Results
+## Testing Results
 
 | Pengujian | Status |
 | :--- | :---: |
@@ -155,7 +155,7 @@ Masukkan username dan password MinIO melalui sidebar aplikasi.
 
 Seluruh pengujian tersebut berhasil dilakukan pada lingkungan lokal menggunakan tiga objek gambar yang tersimpan di MinIO.
 
-## 💡 Business Intelligence Insight
+## Business Intelligence Insight
 
 Object Storage dapat dimanfaatkan sebagai infrastruktur penyimpanan data tidak terstruktur (*unstructured data*), seperti gambar, video, dan dokumen.
 
@@ -163,7 +163,7 @@ Penggunaan metadata membantu proses pengorganisasian, pencarian, serta pengambil
 
 Pada implementasi PhotoCloud, pencarian dilakukan dengan membaca metadata setiap objek. Untuk pengelolaan data berskala besar, mekanisme pencarian dapat dikembangkan menggunakan indeks tambahan.
 
-## 👤 Author
+## Author
 
 **Noor Khalisa**
 
