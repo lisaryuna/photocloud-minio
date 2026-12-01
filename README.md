@@ -1,228 +1,177 @@
-\# PhotoCloud — MinIO Object Storage
+# 📸 PhotoCloud
 
+**Local Photo Gallery & Metadata Management with MinIO Object Storage**
 
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![MinIO](https://img.shields.io/badge/MinIO-C72E49?style=for-the-badge&logo=minio&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-PhotoCloud merupakan aplikasi galeri foto berbasis MinIO Object Storage dan Streamlit yang dikembangkan untuk memenuhi tugas mata kuliah Kecerdasan Bisnis (Business Intelligence).
+## 📖 About the Project
 
+PhotoCloud merupakan aplikasi galeri foto lokal berbasis **MinIO Object Storage** dan **Streamlit** yang dikembangkan untuk memenuhi tugas mata kuliah **Kecerdasan Bisnis (Business Intelligence)**.
 
+Aplikasi ini memungkinkan pengguna menyimpan gambar, mengelola metadata, serta mencari kembali gambar berdasarkan informasi yang tersimpan pada setiap objek.
 
-Aplikasi ini berjalan secara lokal dan mendukung penyimpanan gambar, pengelolaan metadata, serta pencarian informasi berdasarkan metadata objek.
+## ✨ Features
 
+| Fitur | Deskripsi |
+| :--- | :--- |
+| 📤 Upload Foto | Mengunggah gambar langsung ke MinIO Object Storage |
+| 🏷️ Metadata | Menyimpan judul, kategori, dan deskripsi foto |
+| 🖼️ Image Processing | Membaca format, resolusi, dan ukuran gambar |
+| 📁 Galeri Foto | Menampilkan koleksi gambar dari MinIO |
+| 🔍 Pencarian | Mencari gambar berdasarkan metadata dan nama file |
+| 💾 Data Persistence | Mempertahankan data setelah restart container |
 
+## 🏗️ System Architecture
 
-\## Fitur Aplikasi
-
-
-
-\- Upload gambar ke MinIO Object Storage.
-
-\- Penyimpanan metadata judul, kategori, dan deskripsi.
-
-\- Pembacaan format, resolusi, dan ukuran gambar.
-
-\- Tampilan galeri foto.
-
-\- Pencarian berdasarkan judul, kategori, deskripsi, dan nama file.
-
-\- Persistensi data menggunakan Docker Volume.
-
-
-
-\## Teknologi yang Digunakan
-
-
-
-\- Python 3.13
-
-\- Streamlit
-
-\- MinIO Object Storage
-
-\- MinIO Python SDK
-
-\- Pillow
-
-\- Docker Desktop
-
-
-
-\## Instalasi dan Konfigurasi
-
-
-
-\### 1. Menjalankan MinIO
-
-
-
-Pastikan Docker Desktop sudah berjalan.
-
-
-
-Jalankan perintah berikut melalui CMD:
-
-
-
-```cmd
-
-docker run -d --name photocloud-minio ^
-
-\-p 127.0.0.1:9100:9000 ^
-
-\-p 127.0.0.1:9101:9001 ^
-
-\-e MINIO\_ROOT\_USER=photoadmin ^
-
-\-e MINIO\_ROOT\_PASSWORD=YOUR\_PASSWORD ^
-
-\-v photocloud-data:/data ^
-
-minio/minio:latest server /data --console-address ":9001"
-
+```mermaid
+flowchart TD
+    A[Pengguna] <--> B[Streamlit Interface]
+    B <--> C[MinIO Python SDK]
+    C <--> D[MinIO Object Storage]
+    D --> E[Bucket: photocloud-images]
+    E --> F[File Gambar]
+    E --> G[Custom Metadata]
+    D <--> H[Docker Volume]
 ```
 
+## 🛠️ Tech Stack
 
+| Teknologi | Fungsi |
+| :--- | :--- |
+| Python 3.13 | Bahasa pemrograman |
+| Streamlit | Interface aplikasi |
+| MinIO | Object Storage |
+| MinIO Python SDK | Integrasi Python dengan MinIO |
+| Pillow | Validasi dan pengolahan gambar |
+| Docker Desktop | Menjalankan MinIO Server |
+| Git & GitHub | Version control dan dokumentasi |
 
-Ganti YOUR\_PASSWORD dengan password yang diinginkan, minimal 8 karakter.
+## 📂 Project Structure
 
+```text
+photocloud-minio/
+├── app.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
+## 🚀 Installation & Setup
 
-Buka MinIO Console melalui http://localhost:9101, kemudian buat bucket dengan nama `photocloud-images` menggunakan akses PRIVATE.
+### 1. Menjalankan MinIO
 
+Pastikan Docker Desktop sudah aktif dan Docker image MinIO tersedia.
 
+Jalankan perintah berikut menggunakan Git Bash:
+
+```bash
+docker run -d --pull=never \
+  --name photocloud-minio \
+  -p 127.0.0.1:9100:9000 \
+  -p 127.0.0.1:9101:9001 \
+  -e MINIO_ROOT_USER=photoadmin \
+  -e MINIO_ROOT_PASSWORD=YOUR_PASSWORD \
+  -v photocloud-data:/data \
+  minio/minio:latest \
+  server /data --console-address ":9001"
+```
+
+> Ganti `YOUR_PASSWORD` dengan password sendiri, minimal 8 karakter. Konfigurasi ini menggunakan Docker image MinIO yang sudah tersedia secara lokal.
 
 Jika container sudah dibuat sebelumnya, cukup jalankan:
 
-
-
-```cmd
-
+```bash
 docker start photocloud-minio
-
 ```
 
+### 2. Membuat Bucket
 
+1. Buka MinIO Console melalui http://localhost:9101.
+2. Login menggunakan kredensial MinIO.
+3. Klik **Create Bucket**.
+4. Masukkan nama `photocloud-images`.
+5. Biarkan akses bucket dalam kondisi **PRIVATE**.
 
-\### 2. Clone Repository
+### 3. Clone Repository
 
-
-
-```cmd
-
+```bash
 git clone https://github.com/lisaryuna/photocloud-minio.git
-
 cd photocloud-minio
-
 ```
 
+### 4. Virtual Environment
 
-
-\### 3. Menyiapkan Virtual Environment
-
-
-
-```cmd
-
+```bash
 python -m venv .venv
-
-.venv\\Scripts\\activate
-
+source .venv/Scripts/activate
 ```
 
+### 5. Install Dependencies
 
-
-\### 4. Instalasi Library
-
-
-
-```cmd
-
+```bash
 python -m pip install -r requirements.txt
-
 ```
 
+### 6. Run Application
 
-
-\### 5. Menjalankan Aplikasi
-
-
-
-```cmd
-
+```bash
 python -m streamlit run app.py --server.address 127.0.0.1
-
 ```
 
+Buka aplikasi melalui:
 
+**http://127.0.0.1:8501**
 
-Buka aplikasi melalui http://127.0.0.1:8501.
+Masukkan username dan password MinIO melalui sidebar aplikasi.
 
-
-
-Masukkan username dan password MinIO pada sidebar aplikasi.
-
-
-
-\## Konfigurasi Sistem
-
-
+## ⚙️ System Configuration
 
 | Komponen | Konfigurasi |
+| :--- | :--- |
+| MinIO API | `127.0.0.1:9100` |
+| MinIO Console | `localhost:9101` |
+| Streamlit | `127.0.0.1:8501` |
+| Container | `photocloud-minio` |
+| Bucket | `photocloud-images` |
+| Docker Volume | `photocloud-data` |
+| Bucket Access | `PRIVATE` |
 
-|---|---|
+## 🧪 Testing Results
 
-| MinIO API | 127.0.0.1:9100 |
+| Pengujian | Status |
+| :--- | :---: |
+| Koneksi Streamlit dengan MinIO | ✅ Passed |
+| Upload gambar | ✅ Passed |
+| Penyimpanan metadata | ✅ Passed |
+| Menampilkan galeri foto | ✅ Passed |
+| Pencarian berdasarkan judul | ✅ Passed |
+| Pencarian berdasarkan kategori | ✅ Passed |
+| Pencarian kata kunci tidak ditemukan | ✅ Passed |
+| Pencarian tanpa kata kunci | ✅ Passed |
+| Persistensi data setelah restart | ✅ Passed |
 
-| MinIO Console | localhost:9101 |
+Seluruh pengujian tersebut berhasil dilakukan pada lingkungan lokal menggunakan tiga objek gambar yang tersimpan di MinIO.
 
-| Streamlit | 127.0.0.1:8501 |
+## 💡 Business Intelligence Insight
 
-| Container | photocloud-minio |
+Object Storage dapat dimanfaatkan sebagai infrastruktur penyimpanan data tidak terstruktur (*unstructured data*), seperti gambar, video, dan dokumen.
 
-| Bucket | photocloud-images |
+Penggunaan metadata membantu proses pengorganisasian, pencarian, serta pengambilan informasi untuk mendukung kebutuhan analisis data dalam Business Intelligence.
 
-| Volume | photocloud-data |
+Pada implementasi PhotoCloud, pencarian dilakukan dengan membaca metadata setiap objek. Untuk pengelolaan data berskala besar, mekanisme pencarian dapat dikembangkan menggunakan indeks tambahan.
 
+## 👤 Author
 
-
-\## Hasil Pengujian
-
-
-
-| Fitur | Status |
-
-|---|---|
-
-| Koneksi MinIO | Berhasil |
-
-| Upload gambar | Berhasil |
-
-| Penyimpanan metadata | Berhasil |
-
-| Galeri foto | Berhasil |
-
-| Pencarian gambar | Berhasil |
-
-| Persistensi data | Berhasil |
-
-
-
-\## Insight
-
-
-
-Dalam konteks Business Intelligence, Object Storage dapat digunakan sebagai media penyimpanan data tidak terstruktur seperti gambar. Metadata membantu proses pengorganisasian, pencarian, dan pengambilan informasi untuk mendukung kebutuhan analisis data.
-
-
-
-\## Author
-
-
-
-\*\*Noor Khalisa\*\*
-
-
+**Noor Khalisa**
 
 Mata Kuliah: Kecerdasan Bisnis (Business Intelligence)
 
+---
 
-
+<p align="center">
+  <b>PhotoCloud</b><br>
+  Built with Python, Streamlit, MinIO & Docker.
+</p>
